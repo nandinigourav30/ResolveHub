@@ -54,17 +54,65 @@ ResolveHub is a full-stack service management platform designed to simplify comp
 - `tests/` – Manual and automated testing
 - `docs/` – Project documentation
 
-## Development Progress
 
-- [x] Initial project setup
-- [ ] Backend configuration
-- [ ] Database design and integration
-- [ ] Authentication and authorization
-- [ ] Complaint management APIs
-- [ ] Frontend development
-- [ ] Manual API testing
-- [ ] Automated testing
-- [ ] Final documentation
+
+## Available API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Welcome message |
+| GET | `/health` | Application health check |
+| GET | `/health/db` | Database health check |
+
+## Running the Backend
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn backend.main:app
+```
+
+API documentation is available at:
+
+http://127.0.0.1:8000/docs
+
+## Database Integration
+
+- MySQL 8.0 database
+- SQLAlchemy ORM
+- PyMySQL database driver
+- Environment-based database configuration
+- Database connection pooling
+- Database health-check API
+
+### Database Setup
+
+1. Create a MySQL database named `resolvehub`.
+2. Copy `.env.example` to `.env`.
+3. Configure your MySQL credentials.
+4. Start the FastAPI server.
+
+### Database Health Check
+
+`GET /health/db`
+
+Verifies connectivity between the FastAPI backend and MySQL database.
+
+### Windows Compatibility
+
+If Windows Application Control blocks SQLAlchemy's compiled extensions, install SQLAlchemy without its optional Cython extensions:
+
+```powershell
+python -m pip uninstall sqlalchemy -y
+$env:DISABLE_SQLALCHEMY_CEXT = "1"
+python -m pip install --no-cache-dir --no-binary=sqlalchemy sqlalchemy==2.1.10
+```
 
 ## Author
 
